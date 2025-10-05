@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ GEM FASHION STUDIO - Cute Designer Rentals ✨</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body {
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        /* Cute pastel theme */
+        .cute-gradient {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 25%, #fecfef 50%, #ffecd2 75%, #fcb69f 100%);
+            background-size: 400% 400%;
+            animation: cuteFloat 8s ease-in-out infinite;
+        }
+        
+        @keyframes cuteFloat {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        .sparkle-bg {
+            background: linear-gradient(45deg, #ff6b9d, #c44569, #f8b500, #ff6348, #ff9ff3);
+            background-size: 300% 300%;
+            animation: sparkleMove 6s ease infinite;
+        }
+        
+        @keyframes sparkleMove {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .cute-card {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-radius: 25px;
+            border: 3px solid rgba(255, 182, 193, 0.3);
+            box-shadow: 0 15px 35px rgba(255, 105, 180, 0.2);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        
+        .cute-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(255, 105, 180, 0.3);
+            border-color: rgba(255, 182, 193, 0.6);
+        }
+        
+        .cute-button {
+            background: linear-gradient(135deg, #ff6b9d 0%, #ff8a80 100%);
+            border: none;
+            border-radius: 50px;
+            padding: 15px 35px;
+            color: white;
+            font-weight: 700;
+            font-size: 16px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 25px rgba(255, 107, 157, 0.4);
+        }
+        
+        .cute-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cute-button:hover::before {
+            left: 100%;
+        }
+        
+        .cute-button:hover {
+            transform: translateY(-3px) scale(1.05);
+            box-shadow: 0 15px 40px rgba(255, 107, 157, 0.5);
+        }
+        
+        .floating-hearts {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        
+        .heart {
+            position: absolute;
+            color: rgba(255, 182, 193, 0.6);
+            font-size: 20px;
+            animation: floatUp 8s infinite linear;
+        }
+        
+        @keyframes floatUp {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+        
+        .bouncy {
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% {
+                transform: translateY(0);
+            }
+            40% {
+                transform: translateY(-20px);
+            }
+            60% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .cute-input {
+            background: rgba(255, 255, 255, 0.9);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            border-radius: 20px;
+            padding: 15px 25px;
+            font-size: 16px;
+            transition: all 0.3s ease;
+            outline: none;
+            font-family: 'Poppins', sans-serif;
+        }
+        
+        .cute-input:focus {
+            border-color: #ff6b9d;
+            box-shadow: 0 0 0 3px rgba(255, 107, 157, 0.1);
+            transform: scale(1.02);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.4);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+        }
+        
+        .modal.active {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 30px;
+            padding: 40px;
+            max-width: 500px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            animation: modalPop 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 3px solid rgba(255, 182, 193, 0.3);
+        }
+        
+        @keyframes modalPop {
+            0% { 
+                opacity: 0; 
+                transform: scale(0.5) rotate(-10deg); 
+            }
+            100% { 
+                opacity: 1; 
+                transform: scale(1) rotate(0deg); 
+            }
+        }
+        
+        .notification {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px 25px;
+            box-shadow: 0 10px 40px rgba(255, 107, 157, 0.3);
+            z-index: 1001;
+            transform: translateX(400px);
+            transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            border: 2px solid rgba(255, 182, 193, 0.3);
+        }
+        
+        .notification.show {
+            transform: translateX(0);
+        }
+        
+        .cute-nav {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border-bottom: 2px solid rgba(255, 182, 193, 0.2);
+        }
+        
+        .sparkle-text {
+            background: linear-gradient(135deg, #ff6b9d, #c44569, #f8b500);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: sparkleShine 3s ease-in-out infinite;
+        }
+        
+        @keyframes sparkleShine {
+            0%, 100% { filter: brightness(1); }
+            50% { filter: brightness(1.3); }
+        }
+        
+        .hidden {
+            display: none !important;
+        }
+        
+        .collection-card {
+            background: linear-gradient(135deg, rgba(255, 182, 193, 0.1), rgba(255, 240, 245, 0.9));
+            border: 2px solid rgba(255, 182, 193, 0.3);
+            border-radius: 25px;
+            transition: all 0.4s ease;
+        }
+        
+        .collection-card:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 20px 40px rgba(255, 107, 157, 0.2);
+        }
+        
+        .cute-badge {
+            background: linear-gradient(135deg, #ff6b9d, #ff8a80);
+            color: white;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .price-tag {
+            background: linear-gradient(135deg, #4ecdc4, #44a08d);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 700;
+            font-size: 18px;
+        }
+    </style>
+</head>
+<body class="cute-gradient min-h-screen">
+    <!-- Floating Hearts Background -->
+    <div class="floating-hearts">
+        <div class="heart" style="left: 10%; animation-delay: 0s;">💖</div>
+        <div class="heart" style="left: 20%; animation-delay: 1s;">✨</div>
+        <div class="heart" style="left: 30%; animation-delay: 2s;">💕</div>
+        <div class="heart" style="left: 40%; animation-delay: 3s;">🌸</div>
+        <div class="heart" style="left: 50%; animation-delay: 4s;">💖</div>
+        <div class="heart" style="left: 60%; animation-delay: 5s;">✨</div>
+        <div class="heart" style="left: 70%; animation-delay: 6s;">💕</div>
+        <div class="heart" style="left: 80%; animation-delay: 7s;">🌸</div>
+        <div class="heart" style="left: 90%; animation-delay: 1.5s;">💖</div>
+    </div>
+
+    <!-- Header -->
+    <header class="cute-nav sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center space-x-4">
+                    <div class="w-16 h-16 sparkle-bg rounded-full flex items-center justify-center shadow-lg bouncy">
+                        <span class="text-white font-bold text-2xl">✨</span>
+                    </div>
+                    <div>
+                        <h1 class="text-3xl font-bold sparkle-text">GEM FASHION</h1>
+                        <p class="text-sm text-pink-500 font-semibold">Cute Fashion Studio 💕</p>
+                    </div>
+                </div>
+                
+                <nav class="hidden md:flex space-x-8">
+                    <a href="#home" class="text-pink-600 hover:text-pink-800 font-semibold transition-colors">Home</a>
+                    <a href="#collections" class="text-pink-600 hover:text-pink-800 font-semibold transition-colors">Collections</a>
+                    <a href="#about" class="text-pink-600 hover:text-pink-800 font-semibold transition-colors">About</a>
+                    <a href="#contact" class="text-pink-600 hover:text-pink-800 font-semibold transition-colors">Contact</a>
+                </nav>
+                
+                <div class="flex items-center space-x-4">
+                    <!-- User Profile (Hidden initially) -->
+                    <div id="userProfile" class="hidden flex items-center space-x-4">
+                        <div class="price-tag">
+                            ₹<span id="walletBalance">0</span>
+                        </div>
+                        <div class="w-12 h-12 sparkle-bg rounded-full flex items-center justify-center text-white font-bold text-lg" id="userAvatar">U</div>
+                        <button onclick="showProfile()" class="text-pink-600 hover:text-pink-800">
+                            <i class="fas fa-user-circle text-2xl"></i>
+                        </button>
+                        <button onclick="logout()" class="text-pink-600 hover:text-red-600">
+                            <i class="fas fa-sign-out-alt text-xl"></i>
+                        </button>
+                    </div>
+                    
+                    <!-- Login/Register Buttons (Shown initially) -->
+                    <div id="authButtons" class="flex items-center space-x-3">
+                        <button onclick="showLogin()" class="text-pink-600 hover:text-pink-800 font-semibold">Login</button>
+                        <button onclick="showRegister()" class="cute-button">Join Us! 💕</button>
+                    </div>
+                    
+                    <button class="w-12 h-12 sparkle-bg rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                        <i class="fas fa-shopping-cart"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="py-20 relative overflow-hidden">
+        <div class="container mx-auto px-6 text-center">
+            <div class="max-w-4xl mx-auto">
+                <div class="mb-8 bouncy">
+                    <span class="text-8xl">✨</span>
+                    <span class="text-8xl mx-6">💖</span>
+                    <span class="text-8xl">🌸</span>
+                </div>
+                <h2 class="text-7xl md:text-9xl font-bold mb-8 sparkle-text">
+                    GEM FASHION
+                    <span class="block text-5xl md:text-7xl text-pink-500">
+                        STUDIO
+                    </span>
+                </h2>
+                <p class="text-2xl md:text-3xl mb-12 text-pink-600 max-w-3xl mx-auto font-semibold">
+                    ✨ Cute Designer Outfits ✨<br>
+                    💕 Affordable Luxury • Premium Quality • Adorable Styles 💕
+                </p>
+                <div class="flex flex-col sm:flex-row gap-6 justify-center">
+                    <button onclick="scrollToCollections()" class="cute-button text-xl px-10 py-5">
+                        💖 Explore Cuteness 💖
+                    </button>
+                    <button onclick="showLogin()" class="bg-white bg-opacity-80 text-pink-600 border-3 border-pink-300 hover:bg-pink-50 px-10 py-5 rounded-full font-bold text-xl transition-all hover:scale-105">
+                        ✨ Start Shopping ✨
+                    </button>
+                </div>
+                <div class="mt-16 grid grid-cols-3 gap-8 max-w-2xl mx-auto">
+                    <div class="text-center">
+                        <div class="text-5xl mb-4 bouncy">🏆</div>
+                        <div class="font-bold text-pink-600 text-lg">Premium Quality</div>
+                        <div class="text-pink-500">Designer Pieces</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4 bouncy" style="animation-delay: 0.5s;">🚚</div>
+                        <div class="font-bold text-pink-600 text-lg">Free Delivery</div>
+                        <div class="text-pink-500">Same Day Service</div>
+                    </div>
+                    <div class="text-center">
+                        <div class="text-5xl mb-4 bouncy" style="animation-delay: 1s;">💫</div>
+                        <div class="font-bold text-pink-600 text-lg">Cute Styles</div>
+                        <div class="text-pink-500">Instagram Ready</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections -->
+    <section id="collections" class="py-20">
+        <div class="container mx-auto px-6">
+            <div class="text-center mb-16">
+                <div class="text-7xl mb-6 bouncy">💕</div>
+                <h3 class="text-6xl font-bold sparkle-text mb-6">GEM COLLECTIONS</h3>
+                <p class="text-2xl text-pink-600 font-semibold">Adorable Outfits for Every Occasion! ✨</p>
+            </div>
+            <div class="grid md:grid-cols-3 gap-10">
+                <div class="collection-card p-8 text-center">
+                    <div class="w-32 h-32 sparkle-bg rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl bouncy">
+                        <span class="text-6xl">👗</span>
+                    </div>
+                    <h4 class="text-3xl font-bold mb-4 text-pink-600">PRINCESS COLLECTION</h4>
+                    <p class="text-pink-500 mb-6 font-medium text-lg">Beautiful lehengas, gowns & party dresses that make you feel like a princess! 👑</p>
+                    <div class="cute-badge mb-6">Starting from ₹2,999</div>
+                    <button onclick="showOutfitPage('women')" class="cute-button w-full text-lg">
+                        💖 Browse Princess Wear 💖
+                    </button>
+                </div>
+                
+                <div class="collection-card p-8 text-center">
+                    <div class="w-32 h-32 sparkle-bg rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl bouncy" style="animation-delay: 0.3s;">
+                        <span class="text-6xl">🤵</span>
+                    </div>
+                    <h4 class="text-3xl font-bold mb-4 text-pink-600">PRINCE COLLECTION</h4>
+                    <p class="text-pink-500 mb-6 font-medium text-lg">Handsome sherwanis, suits & ethnic wear for the perfect gentleman! 👑</p>
+                    <div class="cute-badge mb-6">Starting from ₹2,499</div>
+                    <button onclick="showOutfitPage('men')" class="cute-button w-full text-lg">
+                        ✨ Browse Prince Wear ✨
+                    </button>
+                </div>
+                
+                <div class="collection-card p-8 text-center">
+                    <div class="w-32 h-32 sparkle-bg rounded-full flex items-center justify-center mx-auto mb-8 shadow-xl bouncy" style="animation-delay: 0.6s;">
+                        <span class="text-6xl">💎</span>
+                    </div>
+                    <h4 class="text-3xl font-bold mb-4 text-pink-600">SPARKLE ACCESSORIES</h4>
+                    <p class="text-pink-500 mb-6 font-medium text-lg">Gorgeous jewelry & accessories to complete your magical look! ✨</p>
+                    <div class="cute-badge mb-6">Starting from ₹499</div>
+                    <button onclick="showOutfitPage('accessories')" class="cute-button w-full text-lg">
+                        🌸 Browse Accessories 🌸
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Special Features -->
+            <div class="mt-20">
+                <div class="cute-card p-10 max-w-5xl mx-auto text-center">
+                    <h4 class="text-4xl font-bold sparkle-text mb-8">✨ WHY CHOOSE GEM? ✨</h4>
+                    <div class="grid md:grid-cols-4 gap-8">
+                        <div class="text-center">
+                            <div class="text-6xl mb-4 bouncy">🎀</div>
+                            <div class="font-bold text-pink-600 text-xl mb-2">CUTE DESIGNS</div>
+                            <div class="text-pink-500">Instagram-worthy outfits that make you shine!</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-6xl mb-4 bouncy" style="animation-delay: 0.2s;">💝</div>
+                            <div class="font-bold text-pink-600 text-xl mb-2">AFFORDABLE</div>
+                            <div class="text-pink-500">Designer looks without breaking the bank!</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-6xl mb-4 bouncy" style="animation-delay: 0.4s;">🌟</div>
+                            <div class="font-bold text-pink-600 text-xl mb-2">PREMIUM QUALITY</div>
+                            <div class="text-pink-500">Only the finest fabrics and craftsmanship!</div>
+                        </div>
+                        <div class="text-center">
+                            <div class="text-6xl mb-4 bouncy" style="animation-delay: 0.6s;">💕</div>
+                            <div class="font-bold text-pink-600 text-xl mb-2">HAPPY CUSTOMERS</div>
+                            <div class="text-pink-500">Thousands of satisfied fashion lovers!</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="py-20 sparkle-bg relative overflow-hidden">
+        <div class="absolute inset-0 bg-black bg-opacity-20"></div>
+        <div class="container mx-auto px-6 relative z-10">
+            <div class="text-center mb-16">
+                <div class="text-7xl mb-6 bouncy">🎉</div>
+                <h3 class="text-6xl font-bold text-white mb-6" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.3);">GEM SERVICES</h3>
+                <p class="text-2xl text-white font-semibold" style="text-shadow: 1px 1px 2px rgba(0,0,0,0.3);">Making Fashion Fun & Easy! 💖</p>
+            </div>
+            <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <div class="cute-card p-8 text-center">
+                    <div class="text-6xl mb-6 bouncy">🏠</div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-600">TRY AT HOME</h4>
+                    <p class="text-pink-500">Try before you rent! We bring outfits to your doorstep.</p>
+                </div>
+                
+                <div class="cute-card p-8 text-center">
+                    <div class="text-6xl mb-6 bouncy" style="animation-delay: 0.2s;">🧼</div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-600">FRESH & CLEAN</h4>
+                    <p class="text-pink-500">Professional cleaning after every use. Always fresh!</p>
+                </div>
+                
+                <div class="cute-card p-8 text-center">
+                    <div class="text-6xl mb-6 bouncy" style="animation-delay: 0.4s;">📱</div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-600">EASY BOOKING</h4>
+                    <p class="text-pink-500">Book in seconds with our super simple app!</p>
+                </div>
+                
+                <div class="cute-card p-8 text-center">
+                    <div class="text-6xl mb-6 bouncy" style="animation-delay: 0.6s;">💳</div>
+                    <h4 class="text-2xl font-bold mb-4 text-pink-600">SECURE PAYMENTS</h4>
+                    <p class="text-pink-500">Safe & secure payments with instant refunds!</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeModal('loginModal')" class="absolute top-6 right-6 text-pink-400 hover:text-pink-600 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4">💖</div>
+                <h3 class="text-4xl font-bold sparkle-text">Welcome Back!</h3>
+                <p class="text-pink-500 text-lg">Welcome back to GEM! ✨</p>
+            </div>
+            <form id="loginForm" class="space-y-6">
+                <div>
+                    <label class="block text-lg font-semibold text-pink-600 mb-3">Email</label>
+                    <input type="email" id="loginEmail" class="cute-input w-full" placeholder="Enter your cute email 💕" required>
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold text-pink-600 mb-3">Password</label>
+                    <input type="password" id="loginPassword" class="cute-input w-full" placeholder="Your secret password ✨" required>
+                </div>
+                <button type="submit" class="cute-button w-full text-xl py-4">
+                    💖 Sign In & Sparkle 💖
+                </button>
+            </form>
+            <p class="text-center mt-8 text-pink-500 text-lg">
+                New to Sparkle? 
+                <button onclick="switchToRegister()" class="text-pink-600 font-bold hover:underline">Join the magic! ✨</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Register Modal -->
+    <div id="registerModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeModal('registerModal')" class="absolute top-6 right-6 text-pink-400 hover:text-pink-600 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4">🌸</div>
+                <h3 class="text-4xl font-bold sparkle-text">Join GEM!</h3>
+                <p class="text-pink-500 text-lg">Start your fashion journey! 💕</p>
+            </div>
+            <form id="registerForm" class="space-y-6">
+                <div class="grid md:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-lg font-semibold text-pink-600 mb-3">First Name</label>
+                        <input type="text" id="firstName" class="cute-input w-full" placeholder="Your cute name 🌸" required>
+                    </div>
+                    <div>
+                        <label class="block text-lg font-semibold text-pink-600 mb-3">Last Name</label>
+                        <input type="text" id="lastName" class="cute-input w-full" placeholder="Family name ✨" required>
+                    </div>
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold text-pink-600 mb-3">Email</label>
+                    <input type="email" id="registerEmail" class="cute-input w-full" placeholder="Your email address 💕" required>
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold text-pink-600 mb-3">Phone</label>
+                    <input type="tel" id="phone" class="cute-input w-full" placeholder="Your phone number 📱" required>
+                </div>
+                <div>
+                    <label class="block text-lg font-semibold text-pink-600 mb-3">Password</label>
+                    <input type="password" id="registerPassword" class="cute-input w-full" placeholder="Create a strong password 🔒" required>
+                </div>
+                <button type="submit" class="cute-button w-full text-xl py-4">
+                    ✨ Create My Account ✨
+                </button>
+            </form>
+            <p class="text-center mt-8 text-pink-500 text-lg">
+                Already sparkling with us? 
+                <button onclick="switchToLogin()" class="text-pink-600 font-bold hover:underline">Sign in here! 💖</button>
+            </p>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profileModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeModal('profileModal')" class="absolute top-6 right-6 text-pink-400 hover:text-pink-600 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center mb-8">
+                <div class="w-32 h-32 sparkle-bg rounded-full flex items-center justify-center mx-auto mb-6 bouncy">
+                    <span class="text-white font-bold text-5xl" id="profileAvatar">U</span>
+                </div>
+                <h3 class="text-3xl font-bold sparkle-text" id="profileName">User Name</h3>
+                <p class="text-pink-500 text-lg" id="profileEmail">user@email.com</p>
+            </div>
+            
+            <!-- Wallet Section -->
+            <div class="cute-card p-8 mb-8 text-center sparkle-bg">
+                <div class="flex items-center justify-center mb-4">
+                    <h4 class="text-2xl font-bold text-white mr-4">GEM Wallet</h4>
+                    <i class="fas fa-wallet text-3xl text-white"></i>
+                </div>
+                <div class="text-5xl font-bold mb-6 text-white">₹<span id="profileWalletBalance">0</span></div>
+                <div class="flex space-x-4">
+                    <button onclick="addMoney()" class="bg-white text-pink-600 px-6 py-3 rounded-full font-bold flex-1 hover:scale-105 transition-transform">
+                        💰 Add Money
+                    </button>
+                    <button onclick="showTransactions()" class="bg-white bg-opacity-20 text-white px-6 py-3 rounded-full font-bold flex-1 hover:scale-105 transition-transform">
+                        📊 History
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Profile Options -->
+            <div class="space-y-4">
+                <button onclick="editProfile()" class="w-full text-left p-4 hover:bg-pink-50 rounded-2xl flex items-center space-x-4 transition-all">
+                    <i class="fas fa-edit text-pink-600 text-xl"></i>
+                    <span class="font-semibold text-pink-600">Edit Profile</span>
+                </button>
+                <button onclick="showOrders()" class="w-full text-left p-4 hover:bg-pink-50 rounded-2xl flex items-center space-x-4 transition-all">
+                    <i class="fas fa-shopping-bag text-pink-600 text-xl"></i>
+                    <span class="font-semibold text-pink-600">My Orders</span>
+                </button>
+                <button onclick="showAddresses()" class="w-full text-left p-4 hover:bg-pink-50 rounded-2xl flex items-center space-x-4 transition-all">
+                    <i class="fas fa-map-marker-alt text-pink-600 text-xl"></i>
+                    <span class="font-semibold text-pink-600">My Addresses</span>
+                </button>
+                <button onclick="showSupport()" class="w-full text-left p-4 hover:bg-pink-50 rounded-2xl flex items-center space-x-4 transition-all">
+                    <i class="fas fa-headset text-pink-600 text-xl"></i>
+                    <span class="font-semibold text-pink-600">Help & Support</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Money Modal -->
+    <div id="addMoneyModal" class="modal">
+        <div class="modal-content">
+            <button onclick="closeModal('addMoneyModal')" class="absolute top-6 right-6 text-pink-400 hover:text-pink-600 text-2xl">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="text-center mb-8">
+                <div class="text-6xl mb-4">💰</div>
+                <h3 class="text-4xl font-bold sparkle-text">Add Money</h3>
+                <p class="text-pink-500 text-lg">Top up your GEM wallet! ✨</p>
+            </div>
+            
+            <div class="cute-card p-6 mb-8 text-center sparkle-bg">
+                <div class="text-lg mb-2 text-white">Current Balance</div>
+                <div class="text-4xl font-bold text-white">₹<span id="currentBalance">0</span></div>
+            </div>
+            
+            <form id="addMoneyForm" class="space-y-6">
+                <div>
+                    <label class="block text-lg font-semibold text-pink-600 mb-3">Amount</label>
+                    <input type="number" id="addAmount" class="cute-input w-full" placeholder="Enter amount (₹100 - ₹50,000)" min="100" max="50000" required>
+                </div>
+                
+                <div class="grid grid-cols-3 gap-4">
+                    <button type="button" onclick="setAmount(500)" class="border-3 border-pink-300 hover:border-pink-500 hover:bg-pink-50 p-4 rounded-2xl text-center font-bold text-pink-600 transition-all">₹500</button>
+                    <button type="button" onclick="setAmount(1000)" class="border-3 border-pink-300 hover:border-pink-500 hover:bg-pink-50 p-4 rounded-2xl text-center font-bold text-pink-600 transition-all">₹1000</button>
+                    <button type="button" onclick="setAmount(2000)" class="border-3 border-pink-300 hover:border-pink-500 hover:bg-pink-50 p-4 rounded-2xl text-center font-bold text-pink-600 transition-all">₹2000</button>
+                </div>
+                
+                <div>
+                    <label class="block text-lg font-semibold text-pink-600 mb-3">Payment Method</label>
+                    <select class="cute-input w-full" required>
+                        <option value="">Choose payment method 💳</option>
+                        <option value="upi">UPI (Google Pay, PhonePe, etc.)</option>
+                        <option value="card">Credit/Debit Card</option>
+                        <option value="netbanking">Net Banking</option>
+                        <option value="wallet">Digital Wallet</option>
+                    </select>
+                </div>
+                
+                <button type="submit" class="cute-button w-full text-xl py-4">
+                    ✨ Add Money to Wallet ✨
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="bg-gradient-to-r from-pink-100 to-purple-100 py-16">
+        <div class="container mx-auto px-6">
+            <div class="grid md:grid-cols-4 gap-8">
+                <div>
+                    <div class="flex items-center space-x-4 mb-6">
+                        <div class="w-16 h-16 sparkle-bg rounded-full flex items-center justify-center bouncy">
+                            <span class="text-white font-bold text-2xl">✨</span>
+                        </div>
+                        <div>
+                            <h4 class="text-2xl font-bold sparkle-text">GEM FASHION</h4>
+                            <p class="text-pink-500 font-semibold">Cute Fashion Studio</p>
+                        </div>
+                    </div>
+                    <p class="text-pink-600">Making fashion dreams come true, one sparkle at a time! 💖</p>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-6 text-pink-600 text-xl">Collections</h5>
+                    <ul class="space-y-3 text-pink-500">
+                        <li><a href="#" class="hover:text-pink-700 transition-colors">👗 Princess Collection</a></li>
+                        <li><a href="#" class="hover:text-pink-700 transition-colors">🤵 Prince Collection</a></li>
+                        <li><a href="#" class="hover:text-pink-700 transition-colors">💎 Sparkle Accessories</a></li>
+                        <li><a href="#" class="hover:text-pink-700 transition-colors">🌟 New Arrivals</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-6 text-pink-600 text-xl">Support</h5>
+                    <ul class="space-y-3 text-pink-500">
+                        <li><a href="#" class="hover:text-pink-700 transition-colors">❓ How it Works</a></li>
+                        <li><a href="#" class="hover:text-pink-700 transition-colors">📏 Size Guide</a></li>
+                        <li><a href="#" class="hover:text-pink-700 transition-colors">🔄 Return Policy</a></li>
+                        <li><a href="#" class="hover:text-pink-700 transition-colors">📞 Contact Us</a></li>
+                    </ul>
+                </div>
+                
+                <div>
+                    <h5 class="font-bold mb-6 text-pink-600 text-xl">Connect</h5>
+                    <div class="flex space-x-4 mb-6">
+                        <a href="#" class="w-12 h-12 sparkle-bg rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                            <i class="fab fa-instagram"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 sparkle-bg rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                            <i class="fab fa-facebook"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 sparkle-bg rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                            <i class="fab fa-whatsapp"></i>
+                        </a>
+                        <a href="#" class="w-12 h-12 sparkle-bg rounded-full flex items-center justify-center text-white hover:scale-110 transition-transform">
+                            <i class="fab fa-youtube"></i>
+                        </a>
+                    </div>
+                    <p class="text-pink-500 mb-2">📍 Mumbai, India</p>
+                    <p class="text-pink-500 mb-2">📧 hello@sparkle.fashion</p>
+                    <p class="text-pink-500">📱 +91 98765 43210</p>
+                </div>
+            </div>
+            
+            <div class="border-t-2 border-pink-200 mt-12 pt-8 text-center">
+                <p class="text-pink-600 text-lg">© 2024 GEM Fashion Studio. Made with 💖 for fashion lovers!</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Notification -->
+    <div id="notification" class="notification">
+        <div class="flex items-center space-x-4">
+            <div class="w-12 h-12 sparkle-bg rounded-full flex items-center justify-center">
+                <i class="fas fa-check text-white text-xl"></i>
+            </div>
+            <div>
+                <div class="font-bold text-lg text-pink-600" id="notificationTitle">Success!</div>
+                <div class="text-pink-500" id="notificationMessage">Action completed successfully</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // User data storage
+        let currentUser = null;
+        let users = JSON.parse(localStorage.getItem('gemUsers') || '[]');
+        
+        // Initialize app
+        document.addEventListener('DOMContentLoaded', function() {
+            checkLoginStatus();
+            initializeEventListeners();
+            createFloatingHearts();
+        });
+        
+        function createFloatingHearts() {
+            const heartsContainer = document.querySelector('.floating-hearts');
+            const hearts = ['💖', '✨', '💕', '🌸', '💫', '🌟', '💝', '🎀'];
+            
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.className = 'heart';
+                heart.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+                heart.style.left = Math.random() * 100 + '%';
+                heart.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                heart.style.fontSize = (Math.random() * 10 + 15) + 'px';
+                
+                heartsContainer.appendChild(heart);
+                
+                setTimeout(() => {
+                    heart.remove();
+                }, 8000);
+            }, 2000);
+        }
+        
+        function initializeEventListeners() {
+            // Login form
+            document.getElementById('loginForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleLogin();
+            });
+            
+            // Register form
+            document.getElementById('registerForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleRegister();
+            });
+            
+            // Add money form
+            document.getElementById('addMoneyForm').addEventListener('submit', function(e) {
+                e.preventDefault();
+                handleAddMoney();
+            });
+            
+            // Smooth scrolling
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) {
+                        target.scrollIntoView({
+                            behavior: 'smooth',
+                            block: 'start'
+                        });
+                    }
+                });
+            });
+        }
+        
+        function checkLoginStatus() {
+            const savedUser = localStorage.getItem('currentGemUser');
+            if (savedUser) {
+                currentUser = JSON.parse(savedUser);
+                showUserProfile();
+            }
+        }
+        
+        function showLogin() {
+            document.getElementById('loginModal').classList.add('active');
+        }
+        
+        function showRegister() {
+            document.getElementById('registerModal').classList.add('active');
+        }
+        
+        function closeModal(modalId) {
+            document.getElementById(modalId).classList.remove('active');
+        }
+        
+        function switchToRegister() {
+            closeModal('loginModal');
+            showRegister();
+        }
+        
+        function switchToLogin() {
+            closeModal('registerModal');
+            showLogin();
+        }
+        
+        function handleLogin() {
+            const email = document.getElementById('loginEmail').value;
+            const password = document.getElementById('loginPassword').value;
+            
+            const user = users.find(u => u.email === email && u.password === password);
+            
+            if (user) {
+                currentUser = user;
+                localStorage.setItem('currentGemUser', JSON.stringify(user));
+                showUserProfile();
+                closeModal('loginModal');
+                showNotification('Welcome back, gorgeous! 💖', `Hello ${user.firstName}! Ready to sparkle? ✨`);
+            } else {
+                showNotification('Oops! 😅', 'Email or password is incorrect. Try again, cutie! 💕', 'error');
+            }
+        }
+        
+        function handleRegister() {
+            const firstName = document.getElementById('firstName').value;
+            const lastName = document.getElementById('lastName').value;
+            const email = document.getElementById('registerEmail').value;
+            const phone = document.getElementById('phone').value;
+            const password = document.getElementById('registerPassword').value;
+            
+            // Check if user already exists
+            if (users.find(u => u.email === email)) {
+                showNotification('Already sparkling! ✨', 'This email is already registered. Try logging in! 💕', 'error');
+                return;
+            }
+            
+            // Create new user
+            const newUser = {
+                id: Date.now(),
+                firstName,
+                lastName,
+                email,
+                phone,
+                password,
+                wallet: 2000, // Welcome bonus
+                joinDate: new Date().toISOString(),
+                orders: [],
+                addresses: []
+            };
+            
+            users.push(newUser);
+            localStorage.setItem('gemUsers', JSON.stringify(users));
+            
+            currentUser = newUser;
+            localStorage.setItem('currentGemUser', JSON.stringify(newUser));
+            
+            showUserProfile();
+            closeModal('registerModal');
+            showNotification('Welcome to GEM! 🎉', `Account created! You got ₹2000 welcome bonus! 💰✨`);
+        }
+        
+        function showUserProfile() {
+            document.getElementById('authButtons').classList.add('hidden');
+            document.getElementById('userProfile').classList.remove('hidden');
+            
+            // Update user info
+            document.getElementById('userAvatar').textContent = currentUser.firstName.charAt(0).toUpperCase();
+            document.getElementById('walletBalance').textContent = currentUser.wallet;
+        }
+        
+        function showProfile() {
+            document.getElementById('profileModal').classList.add('active');
+            document.getElementById('profileAvatar').textContent = currentUser.firstName.charAt(0).toUpperCase();
+            document.getElementById('profileName').textContent = `${currentUser.firstName} ${currentUser.lastName}`;
+            document.getElementById('profileEmail').textContent = currentUser.email;
+            document.getElementById('profileWalletBalance').textContent = currentUser.wallet;
+        }
+        
+        function logout() {
+            currentUser = null;
+            localStorage.removeItem('currentGemUser');
+            document.getElementById('userProfile').classList.add('hidden');
+            document.getElementById('authButtons').classList.remove('hidden');
+            showNotification('See you soon! 👋', 'You have been logged out. Come back soon! 💕');
+        }
+        
+        function addMoney() {
+            closeModal('profileModal');
+            document.getElementById('addMoneyModal').classList.add('active');
+            document.getElementById('currentBalance').textContent = currentUser.wallet;
+        }
+        
+        function setAmount(amount) {
+            document.getElementById('addAmount').value = amount;
+        }
+        
+        function handleAddMoney() {
+            const amount = parseInt(document.getElementById('addAmount').value, 10);
+            
+            if (amount < 100 || amount > 50000) {
+                showNotification('Invalid amount! 😅', 'Amount should be between ₹100 and ₹50,000', 'error');
+                return;
+            }
+            
+            // Simulate payment processing
+            showNotification('Processing payment... 💳', 'Please wait while we process your payment! ✨');
+            
+            setTimeout(() => {
+                currentUser.wallet += amount;
+                
+                // Update user in storage
+                const userIndex = users.findIndex(u => u.id === currentUser.id);
+                users[userIndex] = currentUser;
+                localStorage.setItem('gemUsers', JSON.stringify(users));
+                localStorage.setItem('currentGemUser', JSON.stringify(currentUser));
+                
+                // Update UI
+                document.getElementById('walletBalance').textContent = currentUser.wallet;
+                document.getElementById('profileWalletBalance').textContent = currentUser.wallet;
+                
+                closeModal('addMoneyModal');
+                showNotification('Money added! 💰', `₹${amount} added successfully! Ready to shop! 🛍️✨`);
+            }, 2000);
+        }
+        
+        function showNotification(title, message, type = 'success') {
+            const notification = document.getElementById('notification');
+            document.getElementById('notificationTitle').textContent = title;
+            document.getElementById('notificationMessage').textContent = message;
+            
+            const icon = notification.querySelector('i');
+            const iconContainer = notification.querySelector('.w-12');
+            
+            if (type === 'error') {
+                icon.className = 'fas fa-times text-white text-xl';
+                iconContainer.className = 'w-12 h-12 bg-red-500 rounded-full flex items-center justify-center';
+            } else {
+                icon.className = 'fas fa-check text-white text-xl';
+                iconContainer.className = 'w-12 h-12 sparkle-bg rounded-full flex items-center justify-center';
+            }
+            
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 5000);
+        }
+        
+        function scrollToCollections() {
+            document.getElementById('collections').scrollIntoView({
+                behavior: 'smooth',
+                block: 'start'
+            });
+        }
+        
+        // Placeholder functions for other features
+        function editProfile() {
+            showNotification('Coming soon! 🔜', 'Profile editing feature will be available soon! Stay tuned! ✨');
+        }
+        
+        function showOrders() {
+            showNotification('My Orders 🛍️', 'No orders yet! Start shopping to see your cute orders here! 💕');
+        }
+        
+        function showAddresses() {
+            showNotification('My Addresses 🏠', 'Address management feature coming soon! 📍✨');
+        }
+        
+        function showSupport() {
+            showNotification('Need help? 💬', 'Call us at +91 98765 43210 or email hello@sparkle.fashion! We are here to help! 💕');
+        }
+        
+        function showTransactions() {
+            showNotification('Transaction History 📊', 'Your wallet transaction history will appear here! 💰✨');
+        }
+        
+        function showOutfitPage(category) {
+            const messages = {
+                women: 'Princess Collection coming soon! 👗✨ Get ready for the most beautiful outfits!',
+                men: 'Prince Collection coming soon! 🤵✨ Handsome outfits for every occasion!',
+                accessories: 'Sparkle Accessories coming soon! 💎✨ Complete your magical look!'
+            };
+            
+            showNotification('Collection Preview 🎉', messages[category]);
+        }
+        
+        // Close modals when clicking outside
+        document.addEventListener('click', function(e) {
+            if (e.target.classList.contains('modal')) {
+                e.target.classList.remove('active');
+            }
+        });
+        
+        // Add some interactive elements
+        document.addEventListener('mousemove', function(e) {
+            if (Math.random() > 0.98) {
+                createSparkle(e.clientX, e.clientY);
+            }
+        });
+        
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.innerHTML = '✨';
+            sparkle.style.position = 'fixed';
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.pointerEvents = 'none';
+            sparkle.style.zIndex = '9999';
+            sparkle.style.fontSize = '20px';
+            sparkle.style.animation = 'sparkleUp 1s ease-out forwards';
+            
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => {
+                sparkle.remove();
+            }, 1000);
+        }
+        
+        // Add sparkle animation
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes sparkleUp {
+                0% {
+                    opacity: 1;
+                    transform: translateY(0) scale(0.5);
+                }
+                100% {
+                    opacity: 0;
+                    transform: translateY(-50px) scale(1.2);
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+</body>
+</html>
